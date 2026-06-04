@@ -1,0 +1,220 @@
+@use '../base/variables' as *;
+
+.contact {
+  background-color: $color-charcoal;
+  color: $color-white;
+
+  .section-header {
+    margin-bottom: $space-lg;
+
+    .label {
+      color: $color-wood-light;
+    }
+
+    .section-heading {
+      color: $color-white;
+    }
+
+    .lead {
+      color: rgba($color-white, 0.6);
+      max-width: 380px;
+    }
+
+    .divider {
+      background-color: $color-wood;
+    }
+  }
+
+  // ── Two-column grid, vertically stretched ──
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2xl;
+    align-items: stretch; // both columns same height
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+      gap: $space-xl;
+    }
+  }
+
+  // ── Left column ──
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    padding: $space-lg;
+    border: 1px solid rgba($color-white, 0.08);
+    background-color: rgba($color-white, 0.03);
+  }
+
+  &__info-item {
+    display: flex;
+    gap: $space-sm;
+    align-items: flex-start;
+  }
+
+  &__info-icon {
+    width: 18px;
+    height: 18px;
+    color: $color-wood-light;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  &__info-label {
+    font-size: $fs-xs;
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+    color: rgba($color-white, 0.4);
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  &__info-value {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.85);
+    line-height: $lh-normal;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  // Quick WhatsApp shortcut
+  &__quick {
+    margin-top: auto; // push to bottom of left column
+    padding-top: $space-md;
+    border-top: 1px solid rgba($color-white, 0.08);
+  }
+
+  &__quick-label {
+    font-size: $fs-xs;
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+    color: rgba($color-white, 0.35);
+    margin-bottom: $space-sm;
+  }
+
+  // ── Right column — form card ──
+  &__right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__form-card {
+    flex: 1; // stretch to full column height
+    display: flex;
+    flex-direction: column;
+    padding: $space-xl;
+    background-color: rgba($color-white, 0.04);
+    border: 1px solid rgba($color-white, 0.08);
+  }
+
+  &__form-title {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-light;
+    color: $color-white;
+    letter-spacing: $ls-tight;
+    margin-bottom: 6px;
+  }
+
+  &__form-sub {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.45);
+    line-height: $lh-relaxed;
+    margin-bottom: $space-lg;
+  }
+
+  // Form fields
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    flex: 1;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+    color: rgba($color-white, 0.45);
+  }
+
+  &__input,
+  &__textarea {
+    background-color: rgba($color-white, 0.05);
+    border: 1px solid rgba($color-white, 0.1);
+    color: $color-white;
+    padding: 0.75rem $space-sm;
+    font-size: $fs-sm;
+    font-family: $font-body;
+    font-weight: $fw-light;
+    width: 100%;
+    transition: border-color $transition-fast, background-color $transition-fast;
+    outline: none;
+    appearance: none;
+    border-radius: 0;
+
+    &::placeholder {
+      color: rgba($color-white, 0.2);
+    }
+
+    &:focus {
+      border-color: $color-wood;
+      background-color: rgba($color-white, 0.07);
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: $lh-normal;
+  }
+
+  // WhatsApp submit button — full-width, sits at bottom of card
+  &__whatsapp-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding: 0.9rem $space-md;
+    background-color: #25D366;
+    color: $color-white;
+    font-family: $font-body;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background-color $transition-fast, transform $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      background-color: #1ebe5d;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(#25D366, 0.35);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

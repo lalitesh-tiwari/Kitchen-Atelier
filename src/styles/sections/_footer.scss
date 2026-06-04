@@ -1,0 +1,138 @@
+@use '../base/variables' as *;
+
+.footer {
+  background-color: #111111;
+  padding-block: $space-xl;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: $space-xl;
+    padding-bottom: $space-lg;
+    border-bottom: 1px solid rgba($color-white, 0.08);
+
+    @media (max-width: $bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__logo-link {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  &__logo-img {
+    height: 10rem;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+
+  &__tagline {
+    font-size: $fs-sm;
+    line-height: $lh-relaxed;
+    color: rgba($color-white, 0.45);
+    max-width: 280px;
+    margin-top: $space-xs;
+  }
+
+  &__social {
+    display: flex;
+    gap: $space-sm;
+    margin-top: $space-xs;
+  }
+
+  &__social-link {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba($color-white, 0.12);
+    color: rgba($color-white, 0.5);
+    transition: all $transition-fast;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      border-color: $color-wood;
+      color: $color-wood-light;
+      background-color: rgba($color-wood, 0.1);
+    }
+  }
+
+  &__col-title {
+    font-family: $font-body;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-wide;
+    text-transform: uppercase;
+    color: rgba($color-white, 0.4);
+    margin-bottom: $space-md;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  &__link {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.6);
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  &__contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__contact-item {
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.6);
+    line-height: $lh-normal;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $space-md;
+    flex-wrap: wrap;
+    gap: $space-sm;
+
+    @media (max-width: $bp-md) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copy {
+    font-size: $fs-xs;
+    color: rgba($color-white, 0.3);
+  }
+
+  &__credit {
+    font-size: $fs-xs;
+    color: rgba($color-white, 0.3);
+  }
+}

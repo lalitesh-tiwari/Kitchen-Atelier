@@ -1,0 +1,109 @@
+@use '../base/variables' as *;
+
+.about {
+  background-color: $color-white;
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3xl;
+    align-items: center;
+
+    @media (max-width: $bp-lg) {
+      grid-template-columns: 1fr;
+      gap: $space-xl;
+    }
+  }
+
+  &__image-wrap {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+
+    @media (max-width: $bp-lg) {
+      aspect-ratio: 16/9;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    bottom: $space-lg;
+    right: -($space-md);
+    background-color: $color-charcoal;
+    color: $color-white;
+    padding: $space-md $space-lg;
+    text-align: center;
+
+    @media (max-width: $bp-lg) {
+      right: $space-md;
+    }
+
+    &-number {
+      font-family: $font-display;
+      font-size: $fs-3xl;
+      font-weight: $fw-light;
+      line-height: 1;
+      color: $color-wood-light;
+      display: block;
+    }
+
+    &-text {
+      font-family: $font-body;
+      font-size: $fs-xs;
+      letter-spacing: $ls-wide;
+      text-transform: uppercase;
+      color: rgba($color-white, 0.7);
+      display: block;
+      margin-top: 4px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__text {
+    font-size: $fs-md;
+    line-height: $lh-relaxed;
+    color: $color-mid;
+  }
+
+  &__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    margin-top: $space-xs;
+    border-top: $border-light;
+    padding-top: $space-md;
+  }
+
+  &__highlight-item {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $fs-sm;
+    color: $color-dark;
+    font-weight: $fw-medium;
+
+    &::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background-color: $color-wood;
+      flex-shrink: 0;
+    }
+  }
+}

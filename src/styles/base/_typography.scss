@@ -1,0 +1,41 @@
+@use './variables' as *;
+
+// Section label (eyebrow text)
+.label {
+  font-family: $font-body;
+  font-weight: $fw-medium;
+  font-size: $fs-xs;
+  letter-spacing: $ls-wider;
+  text-transform: uppercase;
+  color: $color-wood;
+}
+
+// Section heading
+.section-heading {
+  font-family: $font-display;
+  font-weight: $fw-light;
+  font-size: clamp($fs-2xl, 4vw, $fs-3xl);
+  line-height: $lh-snug;
+  color: $color-charcoal;
+  letter-spacing: $ls-tight;
+}
+
+// Body lead text
+.lead {
+  font-size: $fs-md;
+  line-height: $lh-relaxed;
+  color: $color-mid;
+  font-weight: $fw-light;
+}
+
+// Divider line
+.divider {
+  width: 40px;
+  height: 1px;
+  background-color: $color-wood;
+  display: block;
+
+  &--center {
+    margin: 0 auto;
+  }
+}

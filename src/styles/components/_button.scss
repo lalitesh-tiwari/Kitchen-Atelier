@@ -1,0 +1,102 @@
+@use '../base/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: 0.85rem 2.25rem;
+  font-family: $font-body;
+  font-weight: $fw-medium;
+  font-size: $fs-sm;
+  letter-spacing: $ls-wide;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  // Ripple pseudo-element
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba($color-white, 0.08);
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+
+  // ── Primary (dark fill)
+  &--primary {
+    background-color: $color-charcoal;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-dark;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba($color-charcoal, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // ── Accent (wood fill)
+  &--accent {
+    background-color: $color-wood;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-wood-dark;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba($color-wood, 0.35);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // ── Outline
+  &--outline {
+    background-color: transparent;
+    color: $color-charcoal;
+    border: 1px solid $color-charcoal;
+
+    &:hover {
+      background-color: $color-charcoal;
+      color: $color-white;
+    }
+  }
+
+  // ── Outline light (for dark backgrounds)
+  &--outline-light {
+    background-color: transparent;
+    color: $color-white;
+    border: 1px solid rgba($color-white, 0.6);
+
+    &:hover {
+      background-color: $color-white;
+      color: $color-charcoal;
+      border-color: $color-white;
+    }
+  }
+
+  // ── WhatsApp
+  &--whatsapp {
+    background-color: #25D366;
+    color: $color-white;
+    gap: 0.6rem;
+
+    &:hover {
+      background-color: #1ebe5d;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(#25D366, 0.35);
+    }
+  }
+}
